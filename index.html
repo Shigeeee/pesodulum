@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 自分のサイトにするには、下のサイト名、管理人名、ひとことを書き換えて保存。 -->
+<title>深夜電波局</title>
+<meta name="author" content="ノイズ">
+<meta name="description" content="ギターとゲームと、たまに日記。">
+<style id="design">
+/* 色を変えるときはここから */
+body{background:#000;color:white;font:16px/1.55 "ＭＳ ゴシック","MS Gothic","Osaka-Mono",monospace;text-align:center;margin:0}
+a,.link{color:#00ffff;text-decoration:underline;cursor:pointer}
+a:hover,.link:hover{color:#ff0}
+a:focus-visible,button:focus-visible{outline:2px solid #fff}
+.pink{color:#ff48cb}.yellow{color:yellow}
+*{box-sizing:border-box}
+main{max-width:668px;margin:26px auto;padding:0 10px}
+h1{font-size:36px;margin:0;color:yellow;line-height:1.1}
+canvas{max-width:100%;image-rendering:pixelated;vertical-align:middle}
+.en{font:bold 17px "Courier New",monospace;color:#0f0;margin:6px 0 16px;letter-spacing:3px}
+.line{height:6px;background:repeating-linear-gradient(to right,#f00 0 12px,#ff8000 12px 24px,#ff0 24px 36px,#0f0 36px 48px,#0ff 48px 60px,#00f 60px 72px,#f0f 72px 84px);margin:12px 0}
+.count{margin:14px 0 3px;font-size:clamp(13px,3.65vw,16px)}
+#hits{display:inline-flex;border:2px inset silver;vertical-align:middle;margin:0 4px}
+#hits b{font:bold clamp(16px,5vw,22px)/1.1 monospace;color:#0f0;background:#000066;padding:1px 2px;border:1px outset gray}
+.small,small,footer{font-size:14px}
+.grid{display:grid;grid-template-columns:142px 1fr;gap:18px;margin:20px 0 10px;align-items:start}
+h2{font:bold 16px/1.5 "ＭＳ ゴシック",monospace;background:blue;color:yellow;margin:0;padding:1px 0}
+aside{border:3px ridge silver}
+aside h2{background:#ffff00;color:#000}
+nav{display:grid;padding:7px 0;gap:5px}
+nav a:nth-child(2n){color:#f6f}
+nav a:nth-child(3n){color:#0f0}
+nav a[aria-current]{color:#ff0}
+nav a[aria-current]:before{content:"★"}
+.music{padding:6px 0;color:#0f0;font-size:14px}
+.music button,form button,details button{font:14px monospace;border:2px outset #ccc;background:#ccc;color:black;padding:3px 10px}
+button{cursor:pointer}button.link{background:none;border:none;font:inherit;padding:0}
+.box+.box h2{background:#ff00bb;color:black}
+article{padding:12px 6px;text-align:left;overflow-wrap:anywhere}
+h3{font-size:16px;color:yellow;border-bottom:1px dashed #0f0;margin:0 0 8px}
+p{margin:0 0 14px}p:last-child{margin-bottom:0}
+.updates{font-size:14px;line-height:1.9}
+time{color:#0f0;margin-right:12px}
+.new{font:bold italic 16px Times;color:red;background:yellow}
+.post{white-space:pre-wrap}.center{text-align:center}
+input,textarea{font:16px monospace;max-width:100%;border:2px inset #ccc;background:white;color:black;padding:4px}
+textarea{display:block;width:100%}form{margin-bottom:16px}
+footer{color:#ccc;overflow-wrap:anywhere}
+footer p{margin:8px 0}
+.badge{display:inline-block;background:blue;color:white;font-weight:bold;border:2px outset #bbb;padding:0 5px;margin:3px 0;text-decoration:none}
+.b2{background:#ff0;color:#000}.b3{background:#8a008a;color:white}
+#secret{color:#444;text-decoration:none}
+details{max-width:540px;margin:26px auto;text-align:left;color:#ddd;font-size:14px}
+summary{text-align:center;color:#ccc;text-decoration:underline;cursor:pointer}
+details label{display:block;margin:10px 0}details input{width:100%}
+[hidden]{display:none!important}
+@media(max-width:570px){
+main{margin-top:16px}.grid{display:block;margin-top:10px}
+aside{border:0;margin-bottom:14px}aside h2{display:none}
+nav{grid-template-columns:repeat(3,1fr);border:2px ridge silver;padding:3px 0;gap:0}
+nav a{padding:5px 0;font-size:14px}
+.music{padding-bottom:0}.music br{display:none}.music button{margin-left:8px}
+.small,.updates,footer{font-size:13px}time{margin-right:5px}
+article{padding:10px 2px}.en{font-size:14px;letter-spacing:1px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 id="logo"></h1>
+<div class="en">*** WELCOME TO MY HOMEPAGE ***</div>
+<div class="line"></div>
+<div class="small yellow">工事中の所が多いです（汗）　<span class="pink">★ 相互リンク募集中 ★</span></div>
+</header>
+<div class="count">あなたは<span id="hits" title="このブラウザ内だけのカウンターです"><b>0</b><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></span>人目のお客様です。</div>
+<div id="kiri" class="small pink">★ キリ番を踏んだ方は <a href="#bbs">掲示板</a> までご報告を ★</div>
+<div class="grid">
+<aside>
+<div class="box"><h2>◆ MENU ◆</h2>
+<nav aria-label="メニュー">
+<a href="#top">トップ</a><a href="#about">自己紹介</a><a href="#diary">日記</a><a href="#sound">音楽室</a><a href="#bbs">掲示板</a><a href="#links">リンク集</a>
+</nav></div>
+<div class="box"><h2>♪ BGM ♪</h2><div class="music"><span id="song">♪ 午前２時.mid</span><br> <button id="play" type="button">再生</button></div></div>
+</aside>
+<div id="pages" aria-live="polite">
+<!-- トップページの挨拶と更新履歴 -->
+<section id="p-top">
+<div class="box"><h2>☆ Welcome ☆</h2>
+<article>
+<p><span class="yellow">ようこそ！！</span>　管理人の<span class="pink author"></span>です。<br>
+<span id="intro"></span></p>
+<p>初めての方は <a href="#about">こちら</a> を読んで下さい。<br>
+足跡だけでも残してくれると喜びます（ぉ</p>
+</article></div>
+<div class="box"><h2>◇ 更 新 履 歴 ◇</h2>
+<article class="updates">
+<div><time>03/08/24</time><a href="#sound">音楽室</a> に１曲追加。 <i class="new">NEW!</i></div>
+<div><time>03/08/21</time><a href="#diary">日記</a> 更新。弦が切れた…</div>
+<div><time>03/08/16</time>バナー作りました。<a href="#links">こちら</a></div>
+<div><time>03/08/09</time>掲示板、復活しました！</div>
+<div><time>03/07/07</time>とりあえず開設。七夕です。</div>
+</article></div>
+</section>
+<section id="p-about" hidden><div class="box"><h2>☆ 管理人のこと ☆</h2><article>
+<h3>ＨＮ　<span class="author"></span></h3><p class="post" id="profile">好きなものは歪んだギターと、ＲＰＧの誰もいない町の曲。
+イントロばっかり出来て、なかなか１曲になりません。</p>
+<p class="pink">隠しページがどこかにあります。星を探してみてね。</p>
+</article></div></section>
+<section id="p-diary" hidden><div class="box"><h2>◇ 不定期日記 ◇</h2><article>
+<h3>８月２１日（木）　１弦</h3>
+<p>やっとイントロが出来た！と思って、もう一回弾いたら弦が切れた。替えがなかったので５本で弾いてたら、そっちの方が良い曲になってきた。なんだかなぁ。</p>
+<h3>８月１６日（土）　バナー</h3>
+<p>文字がつぶれるので１ドットずつ直してたら朝。曲作りはどうした＞自分</p>
+<h3>７月７日（月）　開設</h3>
+<p>カウンターがもう１２回ってる。たぶん全部自分です。</p>
+</article></div></section>
+<section id="p-sound" hidden><div class="box"><h2>♪ 音 楽 室 ♪</h2><article>
+<h3>01　午前２時　<i class="new">NEW!</i></h3>
+<p>録音したラジオを裏返すときの、あの何も聞こえない数秒が好きです。そんな感じの曲。<br><button class="link" data-track="0">［試聴する］</button></p>
+<h3>02　各駅停車</h3><p>昔やってたＲＰＧで、夜の駅に着いた時に流れそうな曲。<br><button class="link" data-track="1">［試聴する］</button></p>
+<p class="small" id="now"></p></article></div></section>
+<section id="p-bbs" hidden><div class="box"><h2>☆ 足あと掲示板 ☆</h2><article>
+<p class="small yellow">練習用です。書き込みはこのブラウザ内だけに残ります。</p>
+<form id="write"><label>お名前　<input name="nick" maxlength="16" size="13" placeholder="通りすがり"></label>
+<label>本文<textarea name="body" maxlength="300" rows="3" required></textarea></label>
+<button>書き込む</button> <button type="reset">消去</button></form>
+<div id="posts"></div>
+<h3>管理人＠<span class="author"></span>　　08/09</h3><p>テストです。今度こそ書けるかな？<br>キリ番、ゾロ目の報告もどうぞ～。</p>
+</article></div></section>
+<section id="p-links" hidden><div class="box"><h2>◆ リンク集 ◆</h2><article>
+<h3>相互リンク</h3><p>まだ０件です（汗）<br>音楽・ゲーム系のサイトさん大歓迎です！</p>
+<h3>当サイトについて</h3><p>リンクフリーです。バナーはお持ち帰りでお願いします。直リンはご遠慮下さい。</p>
+<p class="center"><a id="banner" download="radio.png" href="#links"><canvas width="200" height="40" id="bn"></canvas></a><br><small>クリックで保存（200×40）</small></p>
+</article></div></section>
+<section id="p-secret" hidden><div class="box"><h2>★ 裏・<span class="sitename"></span> ★</h2><article class="center">
+<p class="yellow">おめでとうございます！<br>よくここが分かりましたね（笑）</p>
+<p>おみやげに、ボツ曲を置いておきます。<br><button class="link" data-track="2">［朝焼け.mid］</button></p>
+<p>表の掲示板にはここの場所を書かないでね。</p>
+</article></div></section>
+</div>
+</div>
+<footer>
+<div class="line"></div>
+<a class="badge" href="#links">★ <span class="sitename"></span></a>
+<a class="badge b2" href="#sound">♪ MIDI 同盟</a>
+<a class="badge b3" href="#bbs">足跡歓迎！</a>
+<p>Since 2003.7.7　<a href="#secret" id="secret" aria-label="星の小部屋">☆</a>　Last Up Date <span id="last">2003.8.24</span></p>
+<div>推奨環境　800×600以上・文字サイズ「中」</div>
+<a href="#top">［ＴＯＰへ戻る］</a>
+</footer>
+<!-- 手元で直接開いたときだけ表示。公開先では表示しません。 -->
+<details hidden id="editor">
+<summary>［自分用に編集する］</summary>
+<label>サイト名<input id="titleField" maxlength="24"></label>
+<label>管理人名<input id="authorField" maxlength="24"></label>
+<label>トップのひとこと<input id="introField" maxlength="110"></label>
+<label>自己紹介<textarea rows="4" id="profileField"></textarea></label>
+<label>新しい日記を追加する場合はここに入力<textarea rows="4" id="entryField"></textarea></label>
+<button id="download">編集したHTMLを保存</button>
+<p id="message" role="status">元のファイルはそのままで、編集済みのコピーをダウンロードします。</p>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const original=document.createElement('html');
+original.lang='ja';
+const head=document.createElement('head'),body=document.createElement('body');
+for(const t of document.head.querySelectorAll('meta,title,style#design'))head.append(t.cloneNode(true),document.createTextNode('\n'));
+body.append(document.querySelector('main').cloneNode(true),document.currentScript.cloneNode(true));
+original.append(head,body);
+const site=document.title, author=document.querySelector('meta[name="author"]').content, intro=document.querySelector('meta[name="description"]').content;
+document.querySelectorAll('.author').forEach(el=>el.textContent=author);
+document.querySelectorAll('.sitename').forEach(el=>el.textContent=site);
+$('intro').textContent=intro;
+function drawName(){
+ const letters=Array.from('★ '+site+' ★'),colors=['#ff263b','#ff8800','#ffff00','#00ff00','#00ffff','#6262ff','#ff00ff'];
+ let logo=document.createElement('canvas');logo.width=letters.length*22;logo.height=28;
+ let c=logo.getContext('2d');c.font='bold 21px "ＭＳ ゴシック",monospace';c.textAlign='center';
+ let n=0;letters.forEach((s,i)=>{if(s.trim()){c.fillStyle=colors[n++%7];c.fillText(s,i*22+11,22,22)}});
+ let data=c.getImageData(0,0,logo.width,28);
+ for(let i=3;i<data.data.length;i+=4)data.data[i]=data.data[i]>100?255:0;
+ c.putImageData(data,0,0);logo.style.width=logo.width*2.5+'px';
+ $('logo').setAttribute('aria-label',site);$('logo').replaceChildren(logo);
+ let b=$('bn').getContext('2d');b.fillStyle='black';b.fillRect(0,0,200,40);b.imageSmoothingEnabled=false;b.drawImage(logo,1,5,198,28);
+ $('banner').href=$('bn').toDataURL()
+}
+drawName();
+if(location.protocol==='file:'){
+ $('editor').hidden=false;$('titleField').value=site;$('authorField').value=author;$('introField').value=intro;
+ $('profileField').value=$('profile').textContent;
+ $('download').onclick=()=>{
+ const root=original.cloneNode(true);
+ const q=s=>root.querySelector(s);
+ q('title').textContent=$('titleField').value.trim()||site;
+ q('meta[name="author"]').content=$('authorField').value.trim()||author;
+ q('meta[name="description"]').content=$('introField').value.trim();
+ q('#profile').textContent=$('profileField').value.trim();
+ const entry=$('entryField').value.trim();
+ const day=new Date(), stamp=[day.getFullYear(),String(day.getMonth()+1).padStart(2,'0'),String(day.getDate()).padStart(2,'0')].join('/');
+ q('#last').textContent=stamp;
+ if(entry){
+ const h=document.createElement('h3'),p=document.createElement('p');h.textContent=stamp;p.className='post';p.textContent=entry;
+ q('#p-diary article').prepend(h,p);
+ const row=document.createElement('div');row.innerHTML='<time></time><a href="#diary">日記</a> を書きました。';row.querySelector('time').textContent=stamp;
+ q('.updates').prepend(row)
+ }
+ const a=document.createElement('a');a.download='index.html';
+ a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',root.outerHTML],{type:'text/html;charset=utf-8'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ $('message').textContent='保存したコピーを開いて確認して下さい。次の更新は新しいコピーから行えます。'
+ }
+}
+let nav=[...document.querySelectorAll('nav a')];
+function route(){
+ const id=location.hash.slice(1),page=$('p-'+id)||$('p-top');
+ document.querySelectorAll('section').forEach(s=>s.hidden=s!==page);
+ nav.forEach(a=>{if(a.hash==='#'+page.id.slice(2))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(id==='top')window.scrollTo(0,0);else if(id&&innerWidth<571)document.querySelector('nav').scrollIntoView()
+}
+route();addEventListener('hashchange',route);
+document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',()=>window.scrollTo(0,0)));
+function read(k,v){try{return JSON.parse(localStorage.getItem('rainbow03.'+k))??v}catch{return v}}
+function save(k,v){try{localStorage.setItem('rainbow03.'+k,JSON.stringify(v));return true}catch{return false}}
+let hits=read('count',12344)+1;save('count',hits);
+$('hits').replaceChildren(...[...String(hits).padStart(7,'0')].map(n=>{let b=document.createElement('b');b.textContent=n;return b}));
+if(hits===12345||hits%100===0)$('kiri').innerHTML='★ '+hits+' HIT おめでとう！　<a href="#bbs">キリ番報告はこちら</a> ★';
+const posts=read('posts',[]);
+function show(){
+ $('posts').replaceChildren();
+ posts.forEach(([name,body])=>{let h=document.createElement('h3'),p=document.createElement('p');h.textContent=name+' さん';p.className='post';p.textContent=body;$('posts').append(h,p)})
+}
+show();$('write').onsubmit=e=>{
+ e.preventDefault();const f=e.target.elements;if(!f.body.value.trim())return;
+ posts.unshift([f.nick.value.trim()||'通りすがり',f.body.value.trim()]);posts.splice(30);
+ if(!save('posts',posts))$('write').previousElementSibling.textContent='この環境ではページを閉じると書き込みが消えます。';
+ show();e.target.reset()
+};
+const tracks=[['午前２時',[50,57,61,64,52,59,64,68,54,61,64,69,54,61,64,70],[76,73,69,73,71,68,64,68,69,73,76,80,78,76,73,70]],['各駅停車',[48,55,60,64,47,55,59,62,45,52,57,60,41,48,53,57],[72,76,79,76,74,71,67,71,72,69,64,67,69,72,76,77]],['朝焼け',[43,50,55,59,45,52,57,61,47,54,59,62,42,49,54,57],[71,74,78,81,76,73,69,64,66,69,71,74,73,69,66,61]]];
+let ctx,clock,active=-1;
+function stop(){clearInterval(clock);if(ctx)ctx.close();ctx=null;active=-1;$('play').textContent='再生';$('now').textContent=''}
+function play(i){
+ if(active===i){stop();return}stop();
+ try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{$('song').textContent='音声非対応';return}
+ active=i;$('play').textContent='停止';$('song').textContent='♪ '+tracks[i][0]+'.mid';$('now').textContent='再生中　'+tracks[i][0];
+ let t=ctx.currentTime+.04,n=0,dt=[.215,.168,.27][i];
+ function tone(m,time,v,len,type){
+ let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);o.connect(g);g.connect(ctx.destination);
+ g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(v,time+.012);g.gain.exponentialRampToValueAtTime(.0001,time+len);o.start(time);o.stop(time+len+.01)
+ }
+ function tick(){if(t<ctx.currentTime)t=ctx.currentTime;while(t<ctx.currentTime+.3){
+ let a=tracks[i][1],m=tracks[i][2];tone(a[n%16],t,.055,.88,'triangle');
+ if(n%2===0)tone(m[(n/2)%16],t,.036,1.02,'sine');
+ if(n%4===0)tone(a[n%16]-12,t,.055,1.35,'sine');
+ t+=dt;n++
+ }}
+ tick();clock=setInterval(tick,100)
+}
+$('play').onclick=()=>active===-1?play(0):stop();
+document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>play(+b.dataset.track));
+</script>
+</body>
+</html>
